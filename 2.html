@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="shortcut icon" href="app.ico" type="image/x-icon" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIN社区-example</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .site-card:hover .site-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* 卡片动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .site-card {
+            animation: fadeIn 0.3s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* 延迟动画 */
+        .site-card:nth-child(1) { animation-delay: 0.1s; }
+        .site-card:nth-child(2) { animation-delay: 0.2s; }
+        .site-card:nth-child(3) { animation-delay: 0.3s; }
+        .site-card:nth-child(4) { animation-delay: 0.4s; }
+        .site-card:nth-child(5) { animation-delay: 0.5s; }
+        .site-card:nth-child(6) { animation-delay: 0.6s; }
+        .site-card:nth-child(7) { animation-delay: 0.7s; }
+        .site-card:nth-child(8) { animation-delay: 0.8s; }
+        .site-card:nth-child(9) { animation-delay: 0.9s; }
+        .site-card:nth-child(10) { animation-delay: 1.0s; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-3">GIN社区-专业解码方案</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">官方微信：WAineece</p>
+            
+            <!-- 调用必应搜索 -->
+            <div class="mt-8 max-w-md mx-auto relative">
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="必应提供安全搜索..." 
+                       class="w-full px-5 py-3 rounded-full border border-gray-300 focus:border-indigo-500 shadow-sm search-box transition duration-200"
+                       onkeypress="if(event.keyCode == 13) window.open('https://www.bing.com/search?q=' + encodeURIComponent(this.value), '_blank')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute right-4 top-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </header>
+        
+        <main>
+            <!-- 分类标签 -->
+            <div class="flex justify-center mb-8 overflow-x-auto">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" class="category-btn px-4 py-2 text-sm font-medium rounded-l-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-indigo-500 focus:bg-indigo-50 focus:text-indigo-700 transition" data-category="all">
+                        全部
+                    </button>
+                    <button type="button" class="category-btn px-4 py-2 text-sm font-medium border-t border-b border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-indigo-500 focus:bg-indigo-50 focus:text-indigo-700 transition" data-category="网站">
+                        网站
+                    </button>
+                    <button type="button" class="category-btn px-4 py-2 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-indigo-500 focus:bg-indigo-50 focus:text-indigo-700 transition" data-category="资源">
+                        资源
+                    </button>
+                    <button type="button" class="category-btn px-4 py-2 text-sm font-medium border-t border-b border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-indigo-500 focus:bg-indigo-50 focus:text-indigo-700 transition" data-category="工具">
+                        工具
+                    </button>
+                    <button type="button" class="category-btn px-4 py-2 text-sm font-medium rounded-r-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-indigo-500 focus:bg-indigo-50 focus:text-indigo-700 transition" data-category="团队">
+                        团队
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 站点网格杨氏 -->
+            <div id="sitesContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- 动态添加 -->
+            </div>
+            
+        </main>
+        
+      <!-- 页脚 -->
+
+        <footer class="mt-16 text-center text-gray-500 text-sm">
+            <p> 构建自Gin <span id="currentDate"></span></p>
+        </footer>
+    </div>
+    
+    <script>
+        // 页脚设置当前日期
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        // { name: '文件名', url: '直达链接', category: '分类' }    ---示例如下
+        const sitesData = [
+            { name: 'GIN', url: 'https://share.feijipan.com/s/OMZJNg7R', category: '工具' },
+            { name: 'CVlink', url: 'https://share.feijipan.com/s/cDX038dv', category: '资源' },
+            { name: 'LOL换肤', url: 'https://share.feijipan.com/s/8NPPLJ3B', category: '资源' },
+         	{ name: '测速网站', url: 'https://test.ustc.edu.cn/', category: '网站' },
+            { name: 'LOL助手（密码：miku）', url: 'https://hanxven.lanzoum.com/b0mc8n1re', category: '资源' },
+            { name: '达尔优A950', url: 'https://wwqy.lanzouo.com/inuGM31hkatg', category: '资源' },
+            { name: '天喵一键重装', url: 'https://share.feijipan.com/s/dDMeDQh5', category: '资源' },
+            { name: 'Winrar解压（绿化）', url: 'https://wwqy.lanzouo.com/i6Iqs33wl93c', category: '资源' },
+            { name: '下发器', url: 'https://wwqy.lanzouo.com/iy2Mn32pjrhe', category: '资源' },
+            { name: '关闭杀毒更新工具', url: 'https://wwqy.lanzouo.com/iVSBO304rygf', category: '工具' },
+            { name: '局域网内复制工具', url: 'https://wwqy.lanzouo.com/ivZZC2wzbtgb', category: '工具' },
+			{ name: '4K壁纸', url: 'https://haowallpaper.com/', category: '网站' },
+			{ name: '追影猫视频', url: 'https://zhuiyingmao.vip/', category: '网站' },
+            { name: 'KMS系统激活', url: 'http://www.yishimei.cn/network/319.html', category: '网站' },
+			{ name: 'Deepseek（Ai）', url: 'https://deepseek.com/', category: '网站' },
+            { name: 'KOOK（LZ车队）', url: 'https://kook.vip/nnyoYa', category: '团队' },
+            { name: '水晶直播间', url: 'https://www.huya.com/222523', category: '网站' },
+            { name: '破解单机游戏资源', url: 'https://www.flysheep6.com/', category: '资源' },
+            { name: '免会员在线音乐', url: 'https://tonzhon.com/', category: '网站' },
+            { name: '后台', url: 'https://zj9.0je.cn/', category: '团队' },
+            { name: '冰点还原', url: 'https://wwqy.lanzouo.com/iBRzA2k9ye6b', category: '工具' }
+        ];
+        
+        // 使用本地回退的简化网站图标功能
+        function getFaviconUrl(url) {
+            return new Promise((resolve) => {
+                try {
+                    const domain = new URL(url).hostname;
+                    resolve(`https://${domain}/favicon.ico`);
+                } catch (e) {
+                    resolve('app.ico');
+                }
+            });
+        }
+        
+        // 渲染站点
+        function renderSites(sites = sitesData, category = 'all') {
+            const container = document.getElementById('sitesContainer');
+            container.innerHTML = '';
+            
+            const filteredSites = category === 'all' || category === '全部'
+                ? sites 
+                : sites.filter(site => site.category === category);
+            
+            filteredSites.forEach((site, index) => {
+                const favicon = getFaviconUrl(site.url);
+                
+                const siteCard = document.createElement('a');
+                siteCard.href = site.url;
+                siteCard.target = '_blank';
+                siteCard.className = `site-card bg-white rounded-xl p-4 flex flex-col items-center justify-center shadow-sm hover:shadow-md border border-gray-100 hover:border-indigo-100 transition duration-200 ${site.category}`;
+                siteCard.setAttribute('data-name', site.name.toLowerCase());
+                siteCard.setAttribute('data-category', site.category);
+                
+                // 处理返回请求
+                favicon.then((iconUrl) => {
+                    siteCard.innerHTML = `
+                        <div class="site-icon mb-3 w-12 h-12 rounded-lg bg-white flex items-center justify-center transition duration-200">
+                            <img src="${iconUrl}" alt="${site.name} icon" class="w-8 h-8" onerror="this.src='app.ico'">
+                        </div>
+                        <span class="text-sm font-medium text-gray-700 text-center">${site.name}</span>
+                    `;
+                }).catch(() => {
+                    siteCard.innerHTML = `
+                        <div class="site-icon mb-3 w-12 h-12 rounded-lg bg-white flex items-center justify-center transition duration-200">
+                            <img src="app.ico" alt="${site.name} icon" class="w-8 h-8">
+                        </div>
+                        <span class="text-sm font-medium text-gray-700 text-center">${site.name}</span>
+                    `;
+                });
+                
+                container.appendChild(siteCard);
+            });
+        }
+        
+        // 初始渲染
+        renderSites();
+        
+        // 分类功能
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-500');
+                });
+                
+                this.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-500');
+                const category = this.getAttribute('data-category');
+                renderSites(sitesData, category);
+            });
+        });
+        
+        
+    </script>
+</body>
+</html>
